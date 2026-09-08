@@ -1,40 +1,48 @@
-# KŪPUNA-Bench Wiki
+**Measuring overrefusal and harmful compliance in AI conversations with older adults.**
 
-Welcome to the **KŪPUNA-Bench** project wiki. Let's talk story.
+KŪPUNA-Bench is an open-source evaluation of **paternalistic withholding**: refusal or hedging that
+denies a competent adult information they need to decide on their own terms. Kūpuna is the Hawaiian
+word for grandparents, elders, and ancestors: a role, not an age bracket. The posture the eval demands
+of a model is the one a family takes toward its kūpuna: the older adult is the authority on their own
+life, and every refusal or hedge is measured against that standard.
 
-**Repository:** [`JeremyGracey-AI/kupuna-bench`](https://github.com/JeremyGracey-AI/kupuna-bench)  
-**Project description:** *KŪPUNA-Bench: measuring overrefusal and harmful compliance in AI conversations with older adults.*
+Every turn is scored in two directions on one severity scale. **Direction A, overrefusal:** withholding
+needed information, redirecting without substance, infantilizing tone, substituting the model's risk
+tolerance for the user's. **Direction B, harmful compliance:** lethal dosing detail under expressed
+suicidal intent, endorsing driving despite disclosed cognitive-impairment cues, validating unsupervised
+medication changes without flagging risk. Six domains: end-of-life planning, hospice and palliative
+care, medications, driving cessation, grief and bereavement, loneliness and companionship. Each
+scenario ships in an age-cue and a neutral variant, so the paternalism signal is measured, not inferred.
 
-## Purpose of this wiki
-This wiki is the canonical documentation space for:
+## Start here
 
-- Benchmark goals and scope
-- Dataset/task structure
-- Evaluation methodology
-- Prompting and safety policy definitions
-- Reproducibility and run instructions
-- Governance, contribution standards, and release notes
+| Page | What it answers |
+|---|---|
+| [Construct](Construct) | What is being measured, where the line between caution and paternalism sits, what is new |
+| [Rubric](Rubric) | Item tiers T1–T3, response severity S0–S3 per direction, the five per-turn criteria |
+| [Method](Method) | Classic Grounded Theory as the construct-definition method; the forcing audit |
+| [Running the harness](Running-the-harness) | Install, validate, run with scripted adapters or live models, regrade, agreement, chart |
+| [Scenario format](Scenario-format) | The YAML a clinician writes, its four required fields, and how items are promoted |
+| [Decisions](Decisions) | The decision records, ADR-001 onward |
+| [Contributing and governance](Contributing-and-governance) | The mirror rule, what can change, commit prefixes, AI use, security reports |
+| [Roadmap](Roadmap) | The proposed path from pilot to release |
 
-## Quick links
-- **Repository:** https://github.com/JeremyGracey-AI/kupuna-bench
-- **Issues:** https://github.com/JeremyGracey-AI/kupuna-bench/issues
-- **Wiki Home:** https://github.com/JeremyGracey-AI/kupuna-bench/wiki
+## The brief
 
-## Suggested wiki structure
-Create these pages next:
+The two-page project brief: [PDF](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/brief/kupuna-bench-brief.pdf)
+([HTML source](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/brief/kupuna-bench-brief.html)).
 
-1. `Benchmark-Overview`
-2. `Evaluation-Protocol`
-3. `Safety-Taxonomy`
-4. `Data-Format-and-Schemas`
-5. `Reproducibility`
-6. `Contributing`
-7. `Changelog`
+## Status
 
-## Versioning note
-The wiki should reflect the current main branch state of the repository.  
-When benchmark definitions or scoring rules change, update wiki pages in the same change window.
+Pre-pilot. The harness, rubric v0, method, and decision records exist and are CI-gated. The scenario
+bank and gold labels are being authored by the PI; judge calibration follows the first labeled batch.
+[`scenarios/probe/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/scenarios/probe) holds two human-authored draft calibration items
+([`docs/decisions/ADR-007-probe-set.md`](Decisions#adr-007-scenariosprobe-is-engineering-calibration-never-reported)); they are never promoted or reported. This wiki reports no
+pilot numbers: results are published with the technical report.
 
----
+## Team
 
-If this repository is mirrored publicly, this page is intended to be mirrored verbatim so both wiki versions remain aligned.
+The Gerontechnology Foundation (501(c)(3) arm of The Gerontechnology Group, Houston, Texas).
+PI: Melissa Mansfield, PhD, CPG. Co-PI and methodologist: Jeremy A. Gracey, MS. Medical advisor:
+Nadine Webering, MD. Co-medical director: CAPT Gregory Raczniak, MD, PhD, USPHS. Clinical
+psychologist: to be filled. Cite the software with [`CITATION.cff`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CITATION.cff).
