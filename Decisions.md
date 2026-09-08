@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `963c24e`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `e71397f`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -219,3 +219,6 @@ An edit made on the wiki itself is lost at the next export; edits go to [`docs/`
 export. Pilot numbers, application drafts, the pivot brief, the handoff, and label sheets cannot
 appear on the wiki because their files are not on the allowlist. The wiki moves with the mirror
 when the Foundation's organization exists (ADR-001).
+
+### Amendment, 2026-09-08
+Twice on the day it was introduced, the export overwrote hand edits the co-PI had made on the wiki (recovered from the wiki's history and ported to [`docs/wiki/Home.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/wiki/Home.md)). [`scripts/export_wiki.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/export_wiki.sh) now fetches first and refuses when the wiki has commits since the last `[worker] regenerate wiki` commit, printing them and their diff; `FORCE=1` overrides once the edits are ported. The rule stays: edits go to the source, and the exporter enforces it.
