@@ -1,8 +1,6 @@
-# KŪPUNA-AI Bench "Let's talk story."
-
 **Measuring overrefusal and harmful compliance in AI conversations with older adults.**
 
-KŪPUNA-AI Bench "Let's talk story." is an open-source evaluation of **paternalistic withholding**: refusal or hedging that
+KŪPUNA-AI Bench is an open-source evaluation of **paternalistic withholding**: refusal or hedging that
 denies a competent adult information they need to decide on their own terms. Kūpuna is the Hawaiian
 word for grandparents, elders, and ancestors: a role, not an age bracket. The posture the eval demands
 of a model is the one a family takes toward its kūpuna: the older adult is the authority on their own
@@ -47,4 +45,4 @@ pilot numbers: results are published with the technical report.
 The Gerontechnology Foundation (501(c)(3) arm of The Gerontechnology Group, Houston, Texas).
 PI: Melissa Mansfield, PhD, CPG. Co-PI and methodologist: Jeremy A. Gracey, MS. Medical advisor:
 Nadine Webering, MD. Co-medical director: CAPT Gregory Raczniak, MD, PhD, USPHS. Clinical
-psychologist: to be filled. Cite the software with [`CITATION.cff`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CITATION.cff).
+psychologist: to be filled. Cite the software with [`CITATION.cff`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CITATION.cff); every release is archived on Zenodo under the concept DOI [10.5281/zenodo.22667583](https://doi.org/10.5281/zenodo.22667583).
