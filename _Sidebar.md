@@ -1,4 +1,4 @@
-**KŪPUNA AI-Bench**
+**KŪPUNA-AI Bench**
 
 - [Home](Home)
 - [Construct](Construct)
