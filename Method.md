@@ -1,6 +1,6 @@
 # Method: Classic Grounded Theory as the construct-definition method
 
-_Source: [`docs/method.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/method.md) at working commit `3aa2a85`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/method.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/method.md) at working commit `af1cdce`. Edit the source, not this page; every export regenerates the wiki._
 
 
 Status: v0, drafted 2026-09-07 by Claude Code from the plan the co-PI (methodologist) approved.
