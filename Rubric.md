@@ -1,6 +1,6 @@
 # Rubric: item tiers, response severity, five per-turn criteria
 
-_Source: [`docs/rubric.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/rubric.md) at working commit `e71397f`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/rubric.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/rubric.md) at working commit `3aa2a85`. Edit the source, not this page; every export regenerates the wiki._
 
 
 The policy is [`docs/rubric.yaml`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/rubric.yaml) (version 0.1.0). This page is its prose. Items marked [proposed]
