@@ -1,6 +1,6 @@
 # Contributing
 
-_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `1c094b2`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `f58bc10`. Edit the source, not this page; every export regenerates the wiki._
 
 
 ## Where the work happens
