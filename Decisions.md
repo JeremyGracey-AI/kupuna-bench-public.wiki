@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `d7ffc2b`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `ababbac`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
