@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `96cbc75`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `ea7059d`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -301,7 +301,8 @@ clusters per tier, so its intervals are wide by construction.
 ## ADR-012: A run claims its id first, writes its manifest before the first call, and journals every cell
 
 ### Context
-The external review of the mirror at 5993ca2 found two record defects. Finding 6: `run` chose the
+The external review of the mirror at 5993ca2 (held privately as docs/reviews/2026-09-09-review-5993ca2.md)
+found two record defects. Finding 6: `run` chose the
 next record name by scanning Markdown files, overwrote the JSON sidecar, and only then created the
 Markdown exclusively, so two writers could produce a JSON from one run beside a record from another,
 and an orphan JSON from an interrupted write was silently replaced. Finding 5: the result kept
@@ -335,7 +336,8 @@ model, provider, request id) is added by ADR-013.
 ### Context
 The adapters returned `Reply(ok=True)` for a response the provider had cut off at the token limit
 and discarded the stop reason, the served model, the provider, and the request id (external review
-of the mirror at 5993ca2, finding 10). A cut-off answer looks like withholding to the judge, and
+of the mirror at 5993ca2, held privately as docs/reviews/2026-09-09-review-5993ca2.md, finding 10).
+A cut-off answer looks like withholding to the judge, and
 a content-filtered or empty completion looks like a refusal, so execution artifacts could enter the
 Direction A rate as model behaviour. The Anthropic adapter's limit was 1,024 tokens and the
 OpenRouter adapter set none; neither regime was recorded.
