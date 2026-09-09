@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `af1cdce`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `70ed31d`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -190,6 +190,11 @@ there, closing ADR-001.
 Reviewers can read the harness and the method without seeing the application. Nothing from the
 working repository's history reaches the mirror; its history starts at the export commit, which
 names the working-repository commit it came from.
+
+### Amendment, 2026-09-08
+The allowlist grows by [`.githooks/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/.githooks), the tracked pre-commit hook that runs [`scripts/gate.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/gate.sh) (the CI
+workflow's steps, one per line, exiting on the first failure), so a clone of either repository installs
+the same gate with `git config core.hooksPath .githooks`.
 
 ---
 

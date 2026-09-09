@@ -1,20 +1,22 @@
 # Contributing
 
-_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `af1cdce`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `70ed31d`. Edit the source, not this page; every export regenerates the wiki._
 
 
 ## Where the work happens
 
-This public repository is a mirror with a fresh history, exported from a private working
-repository by an explicit allowlist ([`docs/decisions/ADR-008-public-mirror.md`](Decisions#adr-008-public-mirror-with-a-fresh-history)). The working
-repository is the source of truth. Pull requests here are welcome; accepted ones are replayed into
-the working repository and reach the mirror at its next export.
+The public repository, JeremyGracey-AI/kupuna-bench-public, is a mirror with a fresh history,
+exported from a private working repository by an explicit allowlist
+([`docs/decisions/ADR-008-public-mirror.md`](Decisions#adr-008-public-mirror-with-a-fresh-history)). The working repository is the source of truth. Pull
+requests to the mirror are welcome; accepted ones are replayed into the working repository and reach
+the mirror at its next export.
 
 ## What you can and cannot change
 
 - **Code and tests:** open. Keep the two seams (`Chat`, `Judge`) and the rule that every other
-  module is a pure function over frozen values. Run the gate before opening a PR:
-  `uv run ruff check . && uv run pyright && uv run pytest -q`.
+  module is a pure function over frozen values. Run the gate before opening a PR: [`scripts/gate.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/gate.sh)
+  is the CI workflow's four steps (lint, types, tests, keyless plumbing run), one per line, and exits
+  on the first failure. `git config core.hooksPath .githooks` once per clone runs it on every commit.
 - **The rubric:** [`docs/rubric.yaml`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/rubric.yaml) changes only with a version bump and a changelog entry that
   cites a human-written memo under [`docs/memos/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/memos); a test enforces it.
 - **Scenarios:** items in the scenario bank are authored by the PI and promoted by name
