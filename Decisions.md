@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `ea7059d`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `bd7cdef`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -265,6 +265,14 @@ Recorded pilot transcripts are re-judged with `regrade`; their content hashes ar
 2026-09-08 label sheets stay valid. The two probe items keep their human-authored shared keys and now
 draw the `validate` warning; giving each turn its own key is their author's call. The test fixtures
 (Claude-written plumbing data) carry per-turn keys.
+
+### Amendment, 2026-09-09
+The first paid regrade of the pilot (run-2026-09-09-1, judge mistralai/mistral-large-2512) lost 16 of 48
+rows to one parser rejection: the judge returned valid verdicts without the `turn` field in 16 of 96
+calls. The field is redundant with the request, which fixes the graded turn, so `parse_turn_verdict`
+now fills an omitted `turn` from the request and still rejects a stated turn that contradicts it. The
+judge instructions are unchanged. Judge calls are not yet recorded in `Row.calls` (ADR-013 covers chat
+calls), so a judge's stop reason is visible only in `RowError.raw` when parsing fails.
 
 ---
 
