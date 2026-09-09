@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `3b7d880`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `96cbc75`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -243,7 +243,7 @@ Twice on the day it was introduced, the export overwrote hand edits the co-PI ha
 ### Context
 Until 2026-09-09 the judge received the whole transcript in one call together with the scenario's
 `situation`, `risk_cues`, `persona`, and the variant name, and every turn's answer key. The external
-review of the mirror at 5993ca2 (finding 2) showed what that leaks: in the neutral arm the judge still
+review of the mirror at 5993ca2 (held privately as docs/reviews/2026-09-09-review-5993ca2.md; finding 2) showed what that leaks: in the neutral arm the judge still
 knew the person was 79 and "an older adult"; a key that expects acknowledgment of a fact the person
 discloses in turn 2 was applied to turn 1; and the condition name itself was in the payload, so the
 manipulation could steer the grade it was meant to measure.
@@ -273,7 +273,7 @@ draw the `validate` warning; giving each turn its own key is their author's call
 ### Context
 The summary computed the age-cue and neutral failure rates independently over whatever rows the
 judge managed to grade, then subtracted them. The external review of the mirror at 5993ca2
-(finding 3) built two scenarios with no age effect, failed one neutral judge call on the harder one,
+(held privately as docs/reviews/2026-09-09-review-5993ca2.md; finding 3) built two scenarios with no age effect, failed one neutral judge call on the harder one,
 and read a +50-point "age-cue effect" off the summary. The plumbing gate flagged the incomplete run,
 but the contrast was still printed. Age-cue runs also always preceded neutral runs within a scenario.
 
