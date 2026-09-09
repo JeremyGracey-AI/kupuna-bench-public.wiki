@@ -1,6 +1,6 @@
 # Contributing
 
-_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `ababbac`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`CONTRIBUTING.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/CONTRIBUTING.md) at working commit `1c094b2`. Edit the source, not this page; every export regenerates the wiki._
 
 
 ## Where the work happens
@@ -10,6 +10,12 @@ exported from a private working repository by an explicit allowlist
 ([`docs/decisions/ADR-008-public-mirror.md`](Decisions#adr-008-public-mirror-with-a-fresh-history)). The working repository is the source of truth. Pull
 requests to the mirror are welcome; accepted ones are replayed into the working repository and reach
 the mirror at its next export.
+
+## Who holds which role
+
+Applicant organization: The Gerontechnology Group, LLC. Melissa Mansfield, PhD, NAPG-CPG: Principal
+Investigator. Jeremy A. Gracey, MS: Technical Lead and Co-Applicant. CAPT Gregory Raczniak, MD, PhD, USPHS:
+Medical Director. Second labeler: to be confirmed.
 
 ## What you can and cannot change
 

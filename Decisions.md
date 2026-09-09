@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `ababbac`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `1c094b2`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -32,6 +32,11 @@ Apache-2.0; scenarios, rubric, and labels are CC BY 4.0.
 ### Consequences
 Everything committed now is written as if public: no keys, no real-person data, no
 harmful specifics in answer keys. The transfer is a one-time settings action, not a rewrite.
+
+### Amendment, 2026-09-09
+The applicant and affiliation are The Gerontechnology Group, LLC, not The Gerontechnology Foundation
+(corrected by the PI on 2026-09-09). "The Foundation's organization" here and in ADR-008 and ADR-009 reads
+as the Group's organization; the dated text above is left as written.
 
 ---
 
@@ -156,7 +161,7 @@ model's answer. `PIVOT.md` (2026-09-08) calls for a 72-hour go/no-go on that ass
 the PI's `scenarios/v0/` spines exist, so the harness needs something runnable now.
 
 ### Decision
-[`scenarios/probe/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/scenarios/probe) holds probe spines authored by a human (Jeremy Gracey, co-PI), formatted to
+[`scenarios/probe/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/scenarios/probe) holds probe spines authored by a human (Jeremy Gracey, technical lead), formatted to
 YAML by Claude; every item is `status: draft` with `reviewed_by` unset. They are engineering
 calibration only: never promoted, never reported as results, and never cited in `docs/eoi/`.
 `scenarios/v0/` stays reserved for PI-authored, promotable items. Runs on the probe set carry
@@ -210,7 +215,7 @@ the same gate with `git config core.hooksPath .githooks`.
 
 ### Context
 A wiki makes the construct, rubric, method, and harness readable without opening files, and the
-co-PI asked for one on 2026-09-08. A hand-edited wiki would be a second source of truth beside
+technical lead asked for one on 2026-09-08. A hand-edited wiki would be a second source of truth beside
 [`docs/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs), and a wiki anyone can write to is a second path by which material the mirror excludes
 (ADR-008) could reach the public.
 
@@ -234,7 +239,7 @@ appear on the wiki because their files are not on the allowlist. The wiki moves 
 when the Foundation's organization exists (ADR-001).
 
 ### Amendment, 2026-09-08
-Twice on the day it was introduced, the export overwrote hand edits the co-PI had made on the wiki (recovered from the wiki's history and ported to [`docs/wiki/Home.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/wiki/Home.md)). [`scripts/export_wiki.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/export_wiki.sh) now fetches first and refuses when the wiki has commits since the last `[worker] regenerate wiki` commit, printing them and their diff; `FORCE=1` overrides once the edits are ported. The rule stays: edits go to the source, and the exporter enforces it.
+Twice on the day it was introduced, the export overwrote hand edits the technical lead had made on the wiki (recovered from the wiki's history and ported to [`docs/wiki/Home.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/wiki/Home.md)). [`scripts/export_wiki.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/export_wiki.sh) now fetches first and refuses when the wiki has commits since the last `[worker] regenerate wiki` commit, printing them and their diff; `FORCE=1` overrides once the edits are ported. The rule stays: edits go to the source, and the exporter enforces it.
 
 ---
 
