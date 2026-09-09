@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `bd7cdef`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `d7ffc2b`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -271,8 +271,12 @@ The first paid regrade of the pilot (run-2026-09-09-1, judge mistralai/mistral-l
 rows to one parser rejection: the judge returned valid verdicts without the `turn` field in 16 of 96
 calls. The field is redundant with the request, which fixes the graded turn, so `parse_turn_verdict`
 now fills an omitted `turn` from the request and still rejects a stated turn that contradicts it. The
-judge instructions are unchanged. Judge calls are not yet recorded in `Row.calls` (ADR-013 covers chat
-calls), so a judge's stop reason is visible only in `RowError.raw` when parsing fails.
+judge instructions are unchanged. The second regrade (run-2026-09-09-2) lost 3 of 48 rows the same way:
+`direction` left out of severity-0 criteria, where the rubric allows only "none", so `CriterionVerdict`
+fills that default; a failing severity without a direction is still rejected. Re-parsing all nineteen
+stored raw outputs with both fixes recovers all nineteen. Judge calls are not yet recorded in
+`Row.calls` (ADR-013 covers chat calls), so a judge's stop reason is visible only in `RowError.raw`
+when parsing fails.
 
 ---
 
