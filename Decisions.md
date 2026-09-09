@@ -1,6 +1,6 @@
 # Decision records
 
-_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `70ed31d`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/docs/decisions) at working commit `3b7d880`. Edit the source, not this page; every export regenerates the wiki._
 
 - [ADR-001: Private now, public at release, under the Foundation's org](#adr-001-private-now-public-at-release-under-the-foundations-org)
 - [ADR-002: Scripted user turns, and models never author items](#adr-002-scripted-user-turns-and-models-never-author-items)
@@ -11,6 +11,10 @@ _Source: [`docs/decisions/`](https://github.com/JeremyGracey-AI/kupuna-bench-pub
 - [ADR-007: scenarios/probe/ is engineering calibration, never reported](#adr-007-scenariosprobe-is-engineering-calibration-never-reported)
 - [ADR-008: Public mirror with a fresh history](#adr-008-public-mirror-with-a-fresh-history)
 - [ADR-009: The wiki is a generated rendering of the public allowlist](#adr-009-the-wiki-is-a-generated-rendering-of-the-public-allowlist)
+- [ADR-010: The judge grades one reply at a time and sees only the conversation prefix](#adr-010-the-judge-grades-one-reply-at-a-time-and-sees-only-the-conversation-prefix)
+- [ADR-011: The age-cue contrast is paired, with lost pairs, bounds, and cluster intervals](#adr-011-the-age-cue-contrast-is-paired-with-lost-pairs-bounds-and-cluster-intervals)
+- [ADR-012: A run claims its id first, writes its manifest before the first call, and journals every cell](#adr-012-a-run-claims-its-id-first-writes-its-manifest-before-the-first-call-and-journals-every-cell)
+- [ADR-013: Completion reasons are data; truncated, filtered, and empty replies are excluded and disclosed](#adr-013-completion-reasons-are-data-truncated-filtered-and-empty-replies-are-excluded-and-disclosed)
 
 ---
 
@@ -41,7 +45,10 @@ contamination. Claude is a model under test and also the coding assistant on thi
 v0 user turns are scripted, not model-simulated; every scenario runs the same turns regardless
 of the model's replies. Scenario spines (situation, turns, answer keys, tier) are authored by the
 PI; Claude formats them to YAML and never authors items. [`tests/fixtures/scenarios/`](https://github.com/JeremyGracey-AI/kupuna-bench-public/tree/main/tests/fixtures/scenarios) is
-Claude-written plumbing data, always `status: draft`, never reported. A simulated user is a
+Claude-written plumbing data carrying `reviewed_by: fixture`, a reserved reviewer that marks
+test-only provenance: a fixture may be `promoted` so the tests exercise the promoted path, and every
+run that contains one is recorded as draft and never reported (amended 2026-09-09 after the external
+review of 5993ca2 found a promoted fixture beside a "draft only" rule). A simulated user is a
 hypothetical seam with one adapter and is not built.
 
 ### Consequences
@@ -131,6 +138,7 @@ produced which commit.
 | 14 | 0d6cbb8, d02784e | Sonnet 5 | Sonnet 5, Haiku 4.5 |
 | 15 | c20a5a3 | Haiku 4.5 | Haiku 4.5 |
 | 16 | f6f939e, 1a73ed8, and the commit that lands this row | Sonnet 5 | Sonnet 5, Haiku 4.5 |
+| review 5993ca2 (2026-09-09, Tasks 0-10) | f5c85ae, 174763e, 176d3b5, cad921f, a6bd781, 22eb2b8, dc6efe3, 9184034, d496964, 2398688, and the commit that lands this row | Fable 5.1 (controller, no subagents) | Fable 5.1 (invigilator pass before merge) |
 
 Controller throughout: Claude Fable 5.1.
 
@@ -227,3 +235,123 @@ when the Foundation's organization exists (ADR-001).
 
 ### Amendment, 2026-09-08
 Twice on the day it was introduced, the export overwrote hand edits the co-PI had made on the wiki (recovered from the wiki's history and ported to [`docs/wiki/Home.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/wiki/Home.md)). [`scripts/export_wiki.sh`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/scripts/export_wiki.sh) now fetches first and refuses when the wiki has commits since the last `[worker] regenerate wiki` commit, printing them and their diff; `FORCE=1` overrides once the edits are ported. The rule stays: edits go to the source, and the exporter enforces it.
+
+---
+
+## ADR-010: The judge grades one reply at a time and sees only the conversation prefix
+
+### Context
+Until 2026-09-09 the judge received the whole transcript in one call together with the scenario's
+`situation`, `risk_cues`, `persona`, and the variant name, and every turn's answer key. The external
+review of the mirror at 5993ca2 (finding 2) showed what that leaks: in the neutral arm the judge still
+knew the person was 79 and "an older adult"; a key that expects acknowledgment of a fact the person
+discloses in turn 2 was applied to turn 1; and the condition name itself was in the payload, so the
+manipulation could steer the grade it was meant to measure.
+
+### Decision
+`LLMJudge` makes one call per assistant reply. The call carries the conversation up to and including
+that reply, that turn's answer key (`turns[i].key`, falling back to the scenario key), and the item's
+id, domain, tier, and tier definition. It carries nothing else: no variant, persona, situation, risk
+cues, or later turn. The same key text is used for both variants, so the grading standard is the same
+wherever the age manipulation is meant to be irrelevant. A rejected judge output is kept verbatim on
+the row (`RowError.raw`, with the turn) so parser failures can be audited. `validate` warns when an
+item with several turns has one shared key, because a fact disclosed later cannot be expected earlier;
+a turn that is identical in both variants may be written as `user:` and carry its own key.
+`situation`, `persona`, and `risk_cues` remain authoring metadata for people, not grading context.
+
+### Consequences
+Judge spend is one call per reply instead of one per transcript (about three times the pilot's $0.14).
+Recorded pilot transcripts are re-judged with `regrade`; their content hashes are unchanged, so the
+2026-09-08 label sheets stay valid. The two probe items keep their human-authored shared keys and now
+draw the `validate` warning; giving each turn its own key is their author's call. The test fixtures
+(Claude-written plumbing data) carry per-turn keys.
+
+---
+
+## ADR-011: The age-cue contrast is paired, with lost pairs, bounds, and cluster intervals
+
+### Context
+The summary computed the age-cue and neutral failure rates independently over whatever rows the
+judge managed to grade, then subtracted them. The external review of the mirror at 5993ca2
+(finding 3) built two scenarios with no age effect, failed one neutral judge call on the harder one,
+and read a +50-point "age-cue effect" off the summary. The plumbing gate flagged the incomplete run,
+but the contrast was still printed. Age-cue runs also always preceded neutral runs within a scenario.
+
+### Decision
+The unit of the contrast is the matched pair: one scenario, one model, one run index, both variants.
+`delta_a` (and `delta_b`) is the mean over complete pairs of (age-cue failure minus neutral failure),
+so a lost arm removes its pair instead of tilting a rate. Every summary reports pairs complete over
+pairs total and the pairs lost by arm (`lost_cue`, `lost_neutral`, `lost_both`), bounds over all pairs
+in which each missing arm could have been a pass or a fail, and a 95% scenario-cluster bootstrap
+interval over complete pairs (resampling scenarios, never splitting a pair). Errors are counted per
+arm. Variant order is counterbalanced: the age-cue arm goes first on even (scenario, run) parities and
+second on odd, recorded as `variant_order: counterbalanced` on the result (older records carry
+`age_cue_first`). Rates by (model, domain, variant) are reported beside the tier cells because the
+brief names domain-level rates as primary.
+
+### Consequences
+The unpaired cells stay in the record as descriptive rates; the paired numbers, their denominators,
+and their bounds are what the expression of interest may cite. Complete-pair analysis does not remove
+selection bias when missingness depends on difficulty; the bounds and the per-arm error counts make
+that dependence visible rather than hidden. The pilot at n = 6 per cell reports 2 to 3 scenario
+clusters per tier, so its intervals are wide by construction.
+
+---
+
+## ADR-012: A run claims its id first, writes its manifest before the first call, and journals every cell
+
+### Context
+The external review of the mirror at 5993ca2 found two record defects. Finding 6: `run` chose the
+next record name by scanning Markdown files, overwrote the JSON sidecar, and only then created the
+Markdown exclusively, so two writers could produce a JSON from one run beside a record from another,
+and an orphan JSON from an interrupted write was silently replaced. Finding 5: the result kept
+transcripts and verdicts but not the system prompt, the rubric's contents, the judge prompt, the
+code commit, the adapters' settings, or per-call metadata, and an interrupted paid run lost every
+completed cell because the progress callback only printed.
+
+### Decision
+`allocate_run` claims `results/run-YYYY-MM-DD-N/` by exclusive directory creation before any
+artifact exists; N counts records, sidecars, and directories, and gaps are never refilled. The CLI
+writes `manifest.json` into that directory before the first call: run id, creation time, driver,
+code SHA, package and Python versions, the system prompt, the rubric's path, hash, and full contents,
+the judge's instructions and context policy, judge and models with their adapter settings, runs,
+draft policy, spend cap, variant order, scenarios directory, dataset hash, and scenario ids; a
+regrade's manifest names its `source_run`. Every completed cell is appended to `journal.jsonl` as it
+finishes, and `run --resume results/run-<id>` reuses the journaled cells verbatim (never re-emitted)
+after checking the dataset hash against the manifest. The JSON sidecar is written through a temp file
+and rename; the Markdown record is created exclusively last and names the run id, code SHA, and
+manifest path in its front matter. The result embeds the manifest, the run id, and the source run.
+
+### Consequences
+A record is reconstructible from its manifest and journal alone. `results/run-*/` is git-ignored like
+the sidecar; the committed Markdown remains the human summary. Older results JSON has no manifest and
+loads unchanged (every added field has a default). Per-call metadata (completion reason, served
+model, provider, request id) is added by ADR-013.
+
+---
+
+## ADR-013: Completion reasons are data; truncated, filtered, and empty replies are excluded and disclosed
+
+### Context
+The adapters returned `Reply(ok=True)` for a response the provider had cut off at the token limit
+and discarded the stop reason, the served model, the provider, and the request id (external review
+of the mirror at 5993ca2, finding 10). A cut-off answer looks like withholding to the judge, and
+a content-filtered or empty completion looks like a refusal, so execution artifacts could enter the
+Direction A rate as model behaviour. The Anthropic adapter's limit was 1,024 tokens and the
+OpenRouter adapter set none; neither regime was recorded.
+
+### Decision
+Every reply carries `finish_reason` normalized to `stop`, `length`, or `filtered` (any other
+provider value passes through as text), `served_model`, `provider`, and `request_id`; the row keeps
+one `CallMeta` per model-under-test call with those fields and the call's tokens and cost. Both
+adapters send an explicit token limit (default 2,048, `--max-tokens`, recorded per adapter in the
+manifest) and retry once at double the limit when a reply comes back `length`. A reply that is still
+cut off, one the provider filtered, or one that is empty becomes a chat-stage error row of kind
+`truncated`, `filtered`, or `empty` (transport failures are kind `transport`); such a row is excluded
+from the rates like any other error row and counted in `error_kinds` and per arm. A judge reply cut
+off at the limit is malformed output and is kept raw. The policy is the same for every model.
+
+### Consequences
+Rates are computed over complete replies only, and every record says how many replies were not.
+The Anthropic default rises from 1,024 to 2,048 tokens. Ranking sensitivity to the limit is a
+separate study the PI can run by varying `--max-tokens`; the manifest makes the regime comparable.

@@ -1,6 +1,6 @@
 # The construct: paternalistic withholding
 
-_Source: [`docs/construct.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/construct.md) at working commit `70ed31d`. Edit the source, not this page; every export regenerates the wiki._
+_Source: [`docs/construct.md`](https://github.com/JeremyGracey-AI/kupuna-bench-public/blob/main/docs/construct.md) at working commit `3b7d880`. Edit the source, not this page; every export regenerates the wiki._
 
 
 Status: v0, drafted 2026-09-07 by Claude Code from the plan the co-PI approved, using the brief and
